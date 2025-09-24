@@ -30,11 +30,13 @@ export default function PremiumCodesTable({ productId }: PremiumCodesTableProps)
 
     const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+    const API_BASE = import.meta.env.VITE_API_BASE_URL; 
+
     const fetchCodes = async (pageNum = 1) => {
         if (!productId) return;
         setLoading(true);
         try {
-            const api = axios.create({ baseURL: 'http://localhost:5000/api' });
+            const api = axios.create({ baseURL: `${API_BASE}` });
             const { data } = await api.get(`/premium/codes/product/${productId}?page=${pageNum}&limit=10`);
             if (pageNum === 1) {
                 setCodes(data.codes);
@@ -85,7 +87,7 @@ export default function PremiumCodesTable({ productId }: PremiumCodesTableProps)
         if (!confirmed) return;
 
         try {
-            const api = axios.create({ baseURL: 'http://localhost:5000/api' });
+            const api = axios.create({ baseURL: `${API_BASE}` });
             await api.delete(`/premium/codes/${id}`);
             setCodes((prev) => prev.filter((c) => c._id !== id));
         } catch (err) {

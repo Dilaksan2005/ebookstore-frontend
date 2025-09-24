@@ -31,8 +31,10 @@ export default function AddPremiumAccount() {
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState("");
 
+    const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
     // Create reusable axios instance
-    const api = useMemo(() => axios.create({ baseURL: 'http://localhost:5000/api' }), []);
+    const api = useMemo(() => axios.create({ baseURL: `${API_BASE}` }), []);
 
     const tagOptions = [
         { value: "software", text: "Software" },

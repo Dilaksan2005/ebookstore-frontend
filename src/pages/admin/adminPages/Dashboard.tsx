@@ -8,7 +8,9 @@ import RecentOrders from "../adminComponents/RecentOrders";
 
 // Ensure axios sends cookies with requests
 axios.defaults.withCredentials = true;
-const ANALYTICS_API_BASE_URL = "http://localhost:5000/api/analytics";
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL; 
+const ANALYTICS_API_BASE_URL = `${API_BASE}/analytics`;
 
 export default function AdminDashboard() {
   const [analyticsData, setAnalyticsData] = useState<any>(null);

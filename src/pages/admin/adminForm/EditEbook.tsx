@@ -16,6 +16,8 @@ import FileSizeInput from './input/FileSizeInput';
 import Button from '../adminUI/Button';
 import Alert from '../adminUI/Alert';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 interface EditEbookFormProps {
     productId: string;
     onSaved: (updated: any) => void;
@@ -88,7 +90,7 @@ export default function EditEbookForm({ productId, onSaved, onDeleted }: EditEbo
         setError(null); // Reset error when product changes
         setLoading(true);
 
-        axios.get(`http://localhost:5000/api/productEbook/${productId}`)
+        axios.get(`${API_BASE}/productEbook/${productId}`)
             .then(res => {
                 const e = res.data.ebook || res.data;
                 // Basic
@@ -182,7 +184,7 @@ export default function EditEbookForm({ productId, onSaved, onDeleted }: EditEbo
             }
 
             const { data } = await axios.put(
-                `http://localhost:5000/api/productEbook/${productId}`,
+                `${API_BASE}/productEbook/${productId}`,
                 fd,
                 {
                     headers: { 'Content-Type': 'multipart/form-data' },
@@ -220,7 +222,7 @@ export default function EditEbookForm({ productId, onSaved, onDeleted }: EditEbo
 
     const handleDelete = async () => {
         try {
-            await axios.delete(`http://localhost:5000/api/productEbook/${productId}`);
+            await axios.delete(`${API_BASE}/productEbook/${productId}`);
             onDeleted();
         } catch (err: any) {
             console.error(err);

@@ -23,11 +23,13 @@ export default function AddPremiumAccountsCodes() {
         setMessage(null);
     };
 
+    const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
     const handleAddCodes = async () => {
         if (!selected) return;
         const codes = codeInput.split('\n').map((c) => c.trim()).filter(Boolean);
         try {
-            const api = axios.create({ baseURL: 'http://localhost:5000/api' });
+            const api = axios.create({ baseURL: `${API_BASE}` });
             await api.post('/premium/codes/bulk', { productId: selected._id, codes });
             setMessage('Codes added successfully');
             setCodeInput('');

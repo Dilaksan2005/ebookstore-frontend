@@ -47,10 +47,12 @@ const EbooksTable = forwardRef<EbooksTableRef, EbooksTableProps>(
 
         const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+        const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
         const fetchEbooks = async (pageNum = 1) => {
             setLoading(true);
             try {
-                const api = axios.create({ baseURL: 'http://localhost:5000/api' });
+                const api = axios.create({ baseURL: `${API_BASE}` });
                 const { data } = await api.get(`/productEbook?page=${pageNum}&limit=20`);
                 if (pageNum === 1) {
                     setEbooks(data.products);

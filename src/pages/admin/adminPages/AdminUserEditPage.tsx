@@ -6,7 +6,8 @@ import { UserTable } from '../adminComponents/UserTable.tsx';
 import UserEditForm from '../adminForm/UserEditForm.tsx';
 import Alert from '../adminUI/Alert.tsx';
 
-const API_URL = 'http://localhost:5000/api/user';
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+const API_URL = `${API_BASE}/user`;
 const config = { withCredentials: true };
 
 export interface User {

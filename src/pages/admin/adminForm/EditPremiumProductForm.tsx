@@ -38,8 +38,10 @@ export default function EditPremiumProductForm({ productId, onSaved, onDeleted }
     const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
     const [isUploading, setIsUploading] = useState(false);
 
+    const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
     useEffect(() => {
-        axios.get(`http://localhost:5000/api/premium/${productId}`)
+        axios.get(`${API_BASE}/premium/${productId}`)
             .then(res => { 
                 setProduct(res.data); setLoading(false); 
                 if (res.data.thumbnailUrl) {
@@ -105,7 +107,7 @@ export default function EditPremiumProductForm({ productId, onSaved, onDeleted }
             }
 
             const response = await axios.put(
-                `http://localhost:5000/api/premium/${productId}`,
+                `${API_BASE}/premium/${productId}`,
                 formData,
                 {
                     headers: {
@@ -133,7 +135,7 @@ export default function EditPremiumProductForm({ productId, onSaved, onDeleted }
     };
 
     const handleDelete = async () => {
-        await axios.delete(`http://localhost:5000/api/premium/${productId}`);
+        await axios.delete(`${API_BASE}/premium/${productId}`);
         onDeleted();
     };
 

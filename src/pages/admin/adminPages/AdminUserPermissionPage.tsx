@@ -6,7 +6,9 @@ import PageBreadcrumb from '../adminComponents/PageBreadCrumb.tsx';
 import Alert from '../adminUI/Alert.tsx';
 import Button from '../adminUI/Button.tsx';
 
-const API_URL = 'http://localhost:5000/api/permissions';
+const API_BASE = import.meta.env.VITE_API_BASE_URL; 
+
+const API_URL = `${API_BASE}/permissions`;
 const config = { withCredentials: true };
 
 interface Employee {
