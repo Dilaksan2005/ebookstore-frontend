@@ -5,6 +5,8 @@ import { useCallback, useEffect, useState } from 'react';
 axios.defaults.withCredentials = true;
 const GUEST_CART_KEY = 'guest_cart_v1';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 // Helper to read local guest cart
 const readGuestCart = () => {
     try {
@@ -23,7 +25,7 @@ const writeGuestCart = (items) => {
 // Get current auth user
 const fetchCurrentUser = async () => {
     try {
-        const res = await axios.get('http://localhost:5000/api/auth/data');
+        const res = await axios.get(`${API_BASE}/auth/data`);
         return res.data.user || null;
     } catch (e) {
         console.error('Failed to fetch user:', e);
@@ -43,7 +45,7 @@ export default function useCart() {
 
         try {
             if (currentUser) {
-                const res = await axios.get('http://localhost:5000/api/cart');
+                const res = await axios.get(`${API_BASE}/cart`);
                 
                 if (res.data && Array.isArray(res.data.cart)) {
                     const serverCart = res.data.cart.map(item => ({
@@ -115,7 +117,7 @@ export default function useCart() {
             setCart([]);
         } else {
             try {
-                await axios.put('http://localhost:5000/api/cart', { items: [] });
+                await axios.put(`${API_BASE}/cart`, { items: [] });
                 setCart([]);
             } catch (err) {
                 console.error('Failed to clear server cart:', err);
@@ -164,7 +166,7 @@ export default function useCart() {
         
         // logged-in: call API to add/update
         try {
-            const res = await axios.post('http://localhost:5000/api/cart', { productId, quantity });
+            const res = await axios.post(`${API_BASE}/cart`, { productId, quantity });
             if (res.data.success) {
                 setCart(res.data.cart.map(c => {
                     const product = c.product || c.productId;
@@ -204,12 +206,12 @@ export default function useCart() {
             return;
         }
         try {
-            const serverCart = (await axios.get('http://localhost:5000/api/cart')).data.cart || [];
+            const serverCart = (await axios.get(`${API_BASE}/cart`)).data.cart || [];
             const newCart = serverCart.map(c => ({ productId: c.product._id || c.productId, quantity: c.quantity }));
             const idx = newCart.findIndex(n => n.productId === productId);
             if (idx > -1) newCart[idx].quantity = Math.max(1, quantity);
-            await axios.put('http://localhost:5000/api/cart', { items: newCart });
-            const res = await axios.get('http://localhost:5000/api/cart');
+            await axios.put(`${API_BASE}/cart`, { items: newCart });
+            const res = await axios.get(`${API_BASE}/cart`);
             setCart(res.data.cart.map(c => {
                 const product = c.product || c.productId;
                 return {
@@ -243,7 +245,7 @@ export default function useCart() {
             return;
         }
         try {
-            const res = await axios.delete(`http://localhost:5000/api/cart/${productId}`);
+            const res = await axios.delete(`${API_BASE}/cart/${productId}`);
             if (res.data.success) {
                 setCart(res.data.cart.map(c => {
                     const product = c.product || c.productId;

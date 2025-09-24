@@ -7,9 +7,11 @@ import { useCheckout } from '../context/CheckoutContext';
 import useCart from '../hooks/useCart';
 import axios from 'axios';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 const fetchUserData = async () => {
     try {
-        const response = await axios.get('http://localhost:5000/api/auth/data');
+        const response = await axios.get(`${API_BASE}/auth/data`);
         if (response.data.success) {
             return {
                 isLoggedIn: true,

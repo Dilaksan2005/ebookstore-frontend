@@ -1,7 +1,7 @@
 // src/services/checkoutService.js
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 // Set up axios to include credentials
 axios.defaults.withCredentials = true;

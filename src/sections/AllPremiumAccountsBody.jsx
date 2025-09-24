@@ -5,7 +5,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { PremiumAccountFilter } from '../components/AllBooksFilter'; // Correct path
 import PremiumAccountsDisplay from '../components/PremiumCardDisplay'; // Correct path
 
-const API_BASE_URL = 'http://localhost:5000'; // Define your backend URL here
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+ // Define your backend URL here
 
 export default function PremiumAccountsBody() {
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
@@ -46,7 +47,7 @@ export default function PremiumAccountsBody() {
       // Remove undefined values
       Object.keys(params).forEach(key => params[key] === undefined && delete params[key]);
 
-      const response = await axios.get(`${API_BASE_URL}/api/premium`, { params });
+      const response = await axios.get(`${API_BASE}/premium`, { params });
 
       // Append new data for infinite scroll if page > 1, otherwise set new data
       setPremiumAccounts(prevAccounts =>

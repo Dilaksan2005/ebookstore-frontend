@@ -7,6 +7,8 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 const AllBooks = () => {
     const [searchParams] = useSearchParams();
     const [genres, setGenres] = useState([]);
@@ -17,7 +19,7 @@ const AllBooks = () => {
     useEffect(() => {
         const fetchGenres = async () => {
             try {
-                const response = await axios.get('http://localhost:5000/api/genres');
+                const response = await axios.get(`${API_BASE}/genres`);
                 setGenres(response.data.genres);
             } catch (error) {
                 console.error("Error fetching genres:", error);

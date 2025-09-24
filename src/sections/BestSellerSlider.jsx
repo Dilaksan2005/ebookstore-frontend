@@ -8,6 +8,8 @@ import { useNavigate } from 'react-router-dom';
 import Cards from '../components/Cards';
 import useCart from '../hooks/useCart';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 const BestSellerSlider = ({ headingText = "Best Sellers", fetchType = "random" }) => {
     const sliderRef = useRef(null);
     const navigate = useNavigate(); // Initialize useNavigate
@@ -22,8 +24,8 @@ const BestSellerSlider = ({ headingText = "Best Sellers", fetchType = "random" }
             setLoading(true);
             setError(null);
             let endpoint = fetchType === 'newest'
-                ? 'http://localhost:5000/api/slider-ebooks/newest'
-                : 'http://localhost:5000/api/slider-ebooks/random';
+                ? `${API_BASE}/slider-ebooks/newest`
+                : `${API_BASE}/slider-ebooks/random`;
 
             try {
                 const response = await axios.get(endpoint);

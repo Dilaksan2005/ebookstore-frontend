@@ -6,6 +6,8 @@ import { useSearchParams } from 'react-router-dom';
 import { AllBooksFilter } from '../components/AllBooksFilter';
 import BooksDisplay from '../components/CardsDisplay';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 export default function AllBooksBody({ genres }) {
     const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
     const [books, setBooks] = useState([]);
@@ -53,7 +55,7 @@ export default function AllBooksBody({ genres }) {
 
             Object.keys(params).forEach(key => params[key] === undefined && delete params[key]);
 
-            const response = await axios.get('http://localhost:5000/api/productEbook/filtered', { params });
+            const response = await axios.get(`${API_BASE}/productEbook/filtered`, { params });
 
             setBooks(response.data.ebooks);
             setPagination({

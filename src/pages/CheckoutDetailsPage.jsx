@@ -9,9 +9,11 @@ import { useCheckout } from '../context/CheckoutContext';
 
 axios.defaults.withCredentials = true;
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 const fetchUserData = async () => {
     try {
-        const response = await axios.get('http://localhost:5000/api/auth/data');
+        const response = await axios.get(`${API_BASE}/auth/data`);
         if (response.data.success) {
             return {
                 isLoggedIn: true,
@@ -51,7 +53,7 @@ const SignupPopup = ({ isOpen, onClose, onSignupSuccess }) => {
     const [message, setMessage] = useState('');
     const [isError, setIsError] = useState(false);
 
-    const API_URL = "http://localhost:5000/api/user";
+    const API_URL = `${API_BASE}/user`;
 
     if (!isOpen) return null;
 
@@ -212,7 +214,7 @@ const ForgotPasswordPopup = ({ isOpen, onClose }) => {
     const [isError, setIsError] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    const API_URL = "http://localhost:5000/api/user";
+    const API_URL = `${API_BASE}/user`;
 
     useEffect(() => {
         if (isOpen) {
@@ -365,7 +367,7 @@ function CheckoutDetailsPage() {
 
         try {
             const response = await axios.post(
-                'http://localhost:5000/api/user/login',
+                `${API_BASE}/user/login`,
                 { email: loginEmail, password: loginPassword }
             );
 

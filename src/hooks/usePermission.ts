@@ -1,6 +1,10 @@
+/// <reference types="vite/client" />
 // frontend/src/hooks/usePermissions.ts
 import axios from 'axios';
 import { useEffect, useState } from 'react';
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 
 export const usePermissions = () => {
   const [permissions, setPermissions] = useState<string[]>([]);
@@ -10,7 +14,7 @@ export const usePermissions = () => {
   useEffect(() => {
     const fetchPermissions = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/permissions/my-permissions', {
+        const response = await axios.get(`${API_BASE}/permissions/my-permissions`, {
           withCredentials: true,
         });
              

@@ -7,8 +7,10 @@ import LoginPage from "../sections/LoginPage";
 
 // Ensure axios sends cookies with requests
 axios.defaults.withCredentials = true;
-const API_BASE_URL = "http://localhost:5000/api/user";
-const USER_API_BASE_URL = "http://localhost:5000/api/auth";
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = `${API_BASE}/user`;
+const USER_API_BASE_URL = `${API_BASE}/auth`;
 
 const Navigation = () => {
   const navigate = useNavigate();

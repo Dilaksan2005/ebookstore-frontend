@@ -6,6 +6,8 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { FooterWithSitemap } from '../sections/Footer';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 const MainBooks = () => {
   const [genres, setGenres] = useState([]);
 
@@ -13,7 +15,7 @@ const MainBooks = () => {
     const fetchGenres = async () => {
       try {
         // Correctly using the relative URL to work with the Vite proxy
-        const response = await axios.get('http://localhost:5000/api/genres'); 
+        const response = await axios.get(`${API_BASE}/genres`); 
        
         // The data is available directly in response.data
         setGenres(response.data.genres);

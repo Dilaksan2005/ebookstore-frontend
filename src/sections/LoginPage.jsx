@@ -7,9 +7,11 @@ import { useNavigate } from 'react-router-dom';
 // Configure axios to send cookies with requests
 axios.defaults.withCredentials = true;
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 // Define your backend API base URL
-const API_USER_URL = "http://localhost:5000/api/user";
-const API_BASE_URL = "http://localhost:5000/api/auth";
+const API_USER_URL = `${API_BASE}/user`;
+const API_BASE_URL = `${API_BASE}/auth`;
 
 const readGuestCart = () => {
     try {

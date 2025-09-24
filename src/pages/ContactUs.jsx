@@ -6,7 +6,7 @@ import { FooterWithSitemap } from '../sections/Footer'; // Assuming correct path
 import Navigation from '../sections/Navigation'; // Assuming correct path
 
 // Base URL for your backend API
-const API_BASE_URL = "http://localhost:5000/api"; // Changed to general API base
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; // Changed to general API base
 
 // Reusable InputField component
 const InputField = ({ label, type, id, value, onChange, placeholder, className = '', isRequired = false }) => (

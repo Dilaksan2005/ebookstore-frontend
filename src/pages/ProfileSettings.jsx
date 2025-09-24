@@ -9,10 +9,13 @@ import Navigation from '../sections/Navigation';
 
 // Ensure axios sends cookies with requests
 axios.defaults.withCredentials = true;
-const USER_API_BASE_URL = "http://localhost:5000/api/user";
-const AUTH_API_BASE_URL = "http://localhost:5000/api/auth";
-const PURCHASES_API_BASE_URL = "http://localhost:5000/api/purchases/user-purchases";
-const UPLOAD_API_BASE_URL = "http://localhost:5000/api/uploadprofile";
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
+const USER_API_BASE_URL = `${API_BASE}/user`;
+const AUTH_API_BASE_URL = `${API_BASE}/auth`;
+const PURCHASES_API_BASE_URL = `${API_BASE}/purchases/user-purchases`;
+const UPLOAD_API_BASE_URL = `${API_BASE}/uploadprofile`;
 
 // Utility function to generate avatar color
 const generateAvatarColor = (email) => {

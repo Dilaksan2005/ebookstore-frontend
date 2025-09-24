@@ -8,6 +8,8 @@ import { useLocation, useParams } from 'react-router-dom'; // Import useParams a
 import { AllBooksFilter } from '../components/AllBooksFilter';
 import CardsDisplay from '../components/CardsDisplay';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
 export default function GenreSpecificBody() {
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
   const [books, setBooks] = useState([]); // State to hold the fetched books
@@ -80,7 +82,7 @@ export default function GenreSpecificBody() {
 
         // Make the API call
         // Assuming your filtered endpoint is /api/productEbook/filtered
-        const response = await axios.get(`http://localhost:5000/api/productEbook/filtered?${queryParams.toString()}`);
+        const response = await axios.get(`${API_BASE}/productEbook/filtered?${queryParams.toString()}`);
 
         setBooks(response.data.ebooks); // Assuming your backend returns { ebooks: [...] }
       } catch (err) {
