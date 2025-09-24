@@ -1,7 +1,8 @@
+// frontend/src/pages/ProductPage.jsx
 import { useParams } from 'react-router-dom'; 
 import { FooterWithSitemap } from "@/sections/Footer";
 import Navigation from "@/sections/Navigation";
-import ProductDetails from "@/sections/productDetails";
+import ProductDetails from "@/sections/ProductDetails";
 
 const ProductPage = () => {
   const { bookId, bookSlug } = useParams();
