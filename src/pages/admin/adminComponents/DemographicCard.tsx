@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Dropdown } from "../adminUI/Dropdown";
 import { DropdownItem } from "../adminUI/DropdownItem";
-import CountryMap from "./CountryMap";
+
 
 export default function DemographicCard() {
   const [isOpen, setIsOpen] = useState(false);
@@ -50,7 +50,7 @@ export default function DemographicCard() {
           id="mapOne"
           className="mapOne map-btn -mx-4 -my-6 h-[212px] w-[252px] 2xsm:w-[307px] xsm:w-[358px] sm:-mx-6 md:w-[668px] lg:w-[900px] xl:w-[393px] 2xl:w-[554px]"
         >
-          <CountryMap />
+          {/* <CountryMap /> */}
         </div>
       </div>
 
