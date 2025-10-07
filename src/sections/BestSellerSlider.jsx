@@ -179,7 +179,7 @@ const BestSellerSlider = ({ headingText = "Best Sellers", fetchType = "random" }
                         style={{ scrollSnapType: 'x mandatory', scrollBehavior: 'smooth' }}
                     >
                         {books.map((book, index) => (
-                            <div key={book._id} className="scroll-snap-align-center flex-shrink-0 w-36 sm:w-40 md:w-44 lg:w-52">
+                            <div key={book._id} className="scroll-snap-align-center flex-shrink-0 w-64  ">
                              <Cards
                                     book={{
                                         id: book._id, // Pass _id as id

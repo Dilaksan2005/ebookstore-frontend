@@ -5,7 +5,7 @@ import HeroSectionOne from "@/sections/HeroSectionOne";
 import Navigation from "@/sections/Navigation";
 // import PremAccLink from "@/sections/PremAccLink";
 import CombinedHero from "@/sections/CombinedInfoHero.jsx";
-import PremiumSlider from "@/sections/PremiumSlider";
+// import PremiumSlider from "@/sections/PremiumSlider";
 import ScrollToTop from '../components/ScrollToTop.jsx';
 
 
@@ -19,7 +19,8 @@ const Home = () => {
      <BestSellerSlider />   
      {/* <div className="pt-20"><PremAccLink/></div> */}
      <CombinedHero/>
-     <PremiumSlider/>
+     {/* Removed premium account section temporarily as per client req */}
+     {/* <PremiumSlider/> */}
      {/* <div className='w-full pt-4'> <Info_Homepage /> </div> */}
       
      <div><FooterWithSitemap /></div>

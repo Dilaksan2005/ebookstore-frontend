@@ -166,7 +166,7 @@ const Navigation = () => {
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex items-center justify-between py-4">
           <a href="/" className="text-xl font-bold transition-colors text-neutral-950 hover:text-blue-800">
-            Eleganzilla
+            Osoft
           </a>
           <div className="flex items-center gap-4 relative">
             {/* Profile */}
@@ -198,8 +198,9 @@ const Navigation = () => {
               />
             )}
 
+           {/* Profile Options Dropdown */}
             {showProfileOptions && isLoggedIn && (
-              <div className="absolute right-0 w-48 bg-white rounded-md shadow-lg py-1 border border-gray-200">
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-md shadow-lg py-1 border border-gray-200 z-50">
                 <button
                   onClick={handleProfileSettingsClick}
                   className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"

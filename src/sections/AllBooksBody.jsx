@@ -93,7 +93,7 @@ export default function AllBooksBody({ genres }) {
             <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
             <style>{`body { font-family: 'Inter', sans-serif; }`}</style>
 
-            <div className="fixed top-4 right-4 z-50 lg:hidden">
+            <div className="fixed top-4 right-4 z-30 lg:hidden">
                 <button
                     onClick={openFilterMenu}
                     className="flex items-center justify-center space-x-2 mt-16 p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-200"

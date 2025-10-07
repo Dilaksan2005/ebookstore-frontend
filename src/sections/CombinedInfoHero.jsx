@@ -34,13 +34,14 @@ const CombinedHero = () => {
             >
               Explore Our Books
             </button>
-            <button
+            {/* Button Removed temp as per client req */}
+            {/* <button
               onClick={() => navigate('/AllPremiumAccounts')}
               className="bg-green-500 text-white py-3 px-6 rounded-lg hover:bg-green-600 transition-colors duration-200 
                          shadow-md hover:shadow-lg text-sm md:px-3 lg:text-xl  font-semibold whitespace-nowrap"
             >
               Explore Premium Accounts
-            </button>
+            </button> */}
           </div>
 
           {/* Social Proof Stats */}

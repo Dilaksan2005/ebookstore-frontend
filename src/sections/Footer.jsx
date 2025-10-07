@@ -14,7 +14,7 @@ const gotoAboutUs = () => {
 // Directly define the content for each section based on the image
 const footerContent = {
   books: {
-    title: "Elanganzilla",
+    title: "Osoft",
     description: "Books Delivered. Imagination Unlimited.",
   },
   quickLinks: {
