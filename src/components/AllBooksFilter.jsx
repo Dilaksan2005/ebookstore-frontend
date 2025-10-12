@@ -9,12 +9,8 @@ const MAX_BOOK_PRICE = 10000;
 const MIN_ACCOUNT_PRICE = 0;
 const MAX_ACCOUNT_PRICE = 50000;
 
-const LANGUAGES = ['English', 'Tamil', 'Sinhala'];
-const BOOK_FORMATS = ['E-Book', 'Audiobook'];
-
 const ACCOUNT_DURATIONS = ['1 Month', '3 Months', '6 Months', '1 Year', 'Lifetime'];
 const ACCOUNT_LICENSE_TYPES = ['Activation Key', 'Account Login', 'Serial Number'];
-const ACCOUNT_TAGS = ['Software', 'Subscription', 'License', 'Premium', 'Account', 'Special Products'];
 // Removed ACCOUNT_PLATFORMS as requested
 
 // --- Pass the `genres` prop from the parent component ---
@@ -215,63 +211,6 @@ export const AllBooksFilter = ({ onClose, onApplyFilters, initialFilters = {}, g
                 )}
             </div>
 
-            <div className="mb-6 border-b border-gray-200 pb-4">
-                <button
-                    className="flex items-center justify-between w-full text-lg font-semibold text-gray-800 focus:outline-none"
-                    onClick={() => toggleSection(setIsLanguageOpen)}
-                    aria-expanded={isLanguageOpen}
-                    aria-controls="language-section-books"
-                >
-                    Language
-                    <svg className={`w-5 h-5 text-gray-600 transform transition-transform duration-200 ${isLanguageOpen ? 'rotate-90' : 'rotate-0'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </button>
-                {isLanguageOpen && (
-                    <div id="language-section-books" className="mt-4 space-y-3">
-                        {LANGUAGES.map((language) => (
-                            <label key={language} className="flex items-center cursor-pointer">
-                                <input
-                                    type="checkbox"
-                                    className="form-checkbox h-5 w-5 text-blue-600 rounded-md focus:ring-blue-500"
-                                    checked={selectedLanguages.includes(language)}
-                                    onChange={() => handleCheckboxChange(language, setSelectedLanguages)}
-                                />
-                                <span className="ml-3 text-base text-gray-700">{language}</span>
-                            </label>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            <div className="mb-6 border-b border-gray-200 pb-4">
-                <button
-                    className="flex items-center justify-between w-full text-lg font-semibold text-gray-800 focus:outline-none"
-                    onClick={() => toggleSection(setIsFormatOpen)}
-                    aria-expanded={isFormatOpen}
-                    aria-controls="format-section-books"
-                >
-                    Format
-                    <svg className={`w-5 h-5 text-gray-600 transform transition-transform duration-200 ${isFormatOpen ? 'rotate-90' : 'rotate-0'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </button>
-                {isFormatOpen && (
-                    <div id="format-section-books" className="mt-4 space-y-3">
-                        {BOOK_FORMATS.map((format) => (
-                            <label key={format} className="flex items-center cursor-pointer">
-                                <input
-                                    type="checkbox"
-                                    className="form-checkbox h-5 w-5 text-blue-600 rounded-md focus:ring-blue-500"
-                                    checked={selectedFormats.includes(format)}
-                                    onChange={() => handleCheckboxChange(format, setSelectedFormats)}
-                                />
-                                <span className="ml-3 text-base text-gray-700">{format}</span>
-                            </label>
-                        ))}
-                    </div>
-                )}
-            </div>
 
             {showCategories && (
                 <div className="mb-0">
@@ -323,16 +262,12 @@ export const PremiumAccountFilter = ({ onClose, onApplyFilters }) => {
   // Removed selectedPlatforms state
   const [selectedDurations, setSelectedDurations] = useState([]);
   const [selectedLicenseTypes, setSelectedLicenseTypes] = useState([]);
-  const [selectedTags, setSelectedTags] = useState([]);
-  const [status, setStatus] = useState(''); // 'active' or 'inactive'
 
   // Default open state for filter sections
   const [isPriceOpen, setIsPriceOpen] = useState(true);
   // Removed isPlatformOpen state
   const [isDurationOpen, setIsDurationOpen] = useState(true);
   const [isLicenseTypeOpen, setIsLicenseTypeOpen] = useState(true);
-  const [isTagsOpen, setIsTagsOpen] = useState(false); // Tags often start closed
-  const [isStatusOpen, setIsStatusOpen] = useState(true); // State for status filter
 
 
   const handleSearchChange = (e) => {
@@ -363,8 +298,6 @@ export const PremiumAccountFilter = ({ onClose, onApplyFilters }) => {
     // Removed setSelectedPlatforms([])
     setSelectedDurations([]);
     setSelectedLicenseTypes([]);
-    setSelectedTags([]);
-    setStatus(''); // Reset status
     if (onApplyFilters) {
       onApplyFilters({});
     }
@@ -379,7 +312,6 @@ export const PremiumAccountFilter = ({ onClose, onApplyFilters }) => {
       duration: selectedDurations.length > 0 ? selectedDurations.join(',') : undefined,
       licenseType: selectedLicenseTypes.length > 0 ? selectedLicenseTypes.join(',') : undefined,
       tags: selectedTags.length > 0 ? selectedTags.join(',') : undefined,
-      status: status || undefined,
     };
 
     // Remove undefined properties
@@ -571,84 +503,6 @@ export const PremiumAccountFilter = ({ onClose, onApplyFilters }) => {
                 <span className="ml-3 text-base text-gray-700">{type}</span>
               </label>
             ))}
-          </div>
-        )}
-      </div>
-
-      <div className="mb-6 border-b border-gray-200 pb-4">
-        <button
-          className="flex items-center justify-between w-full text-lg font-semibold text-gray-800 focus:outline-none"
-          onClick={() => toggleSection(setIsTagsOpen)}
-          aria-expanded={isTagsOpen}
-          aria-controls="tags-section-accounts"
-        >
-          Type
-          <svg className={`w-5 h-5 text-gray-600 transform transition-transform duration-200 ${isTagsOpen ? 'rotate-90' : 'rotate-0'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-          </svg>
-        </button>
-        {isTagsOpen && (
-          <div id="tags-section-accounts" className="mt-4 space-y-3">
-            {ACCOUNT_TAGS.map((tag) => (
-              <label key={tag} className="flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="form-checkbox h-5 w-5 text-blue-600 rounded-md focus:ring-blue-500"
-                  checked={selectedTags.includes(tag)}
-                  onChange={() => handleCheckboxChange(tag, setSelectedTags, selectedTags)}
-                />
-                <span className="ml-3 text-base text-gray-700">{tag}</span>
-              </label>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* NEW: Status Section */}
-      <div className="mb-6 border-b border-gray-200 pb-4">
-        <button
-          className="flex items-center justify-between w-full text-lg font-semibold text-gray-800 focus:outline-none"
-          onClick={() => toggleSection(setIsStatusOpen)}
-          aria-expanded={isStatusOpen}
-          aria-controls="status-section-accounts"
-        >
-          Status
-          <svg className={`w-5 h-5 text-gray-600 transform transition-transform duration-200 ${isStatusOpen ? 'rotate-90' : 'rotate-0'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-          </svg>
-        </button>
-        {isStatusOpen && (
-          <div id="status-section-accounts" className="mt-4 space-y-3">
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="radio"
-                name="account-status"
-                className="form-radio h-5 w-5 text-blue-600 focus:ring-blue-500"
-                checked={status === 'active'}
-                onChange={() => setStatus('active')}
-              />
-              <span className="ml-3 text-base text-gray-700">Available (Active)</span>
-            </label>
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="radio"
-                name="account-status"
-                className="form-radio h-5 w-5 text-blue-600 focus:ring-blue-500"
-                checked={status === 'inactive'}
-                onChange={() => setStatus('inactive')}
-              />
-              <span className="ml-3 text-base text-gray-700">Not Available (Inactive)</span>
-            </label>
-            <label className="flex items-center cursor-pointer">
-              <input
-                type="radio"
-                name="account-status"
-                className="form-radio h-5 w-5 text-blue-600 focus:ring-blue-500"
-                checked={status === ''}
-                onChange={() => setStatus('')} // Option to clear status filter
-              />
-              <span className="ml-3 text-base text-gray-700">All</span>
-            </label>
           </div>
         )}
       </div>
